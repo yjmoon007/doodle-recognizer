@@ -28,6 +28,8 @@ def canvas_to_quickdraw(img, size=28, margin=2, thicken=True):
     Steps: find the ink -> crop to the drawing -> pad to a square (keeping it centred)
     -> resize so the drawing fills the frame minus a small margin.
     """
+    if img is None or np.asarray(img).ndim not in (2, 3):
+        return None   
     ink = to_ink(img)
     ys, xs = np.where(ink > 30)
     if len(xs) == 0:
