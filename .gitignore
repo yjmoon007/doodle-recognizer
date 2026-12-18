@@ -1,0 +1,15 @@
+# data and model outputs (large, re-created by the scripts)
+data/raw/
+data/*.npz
+runs/
+# keep your hand-drawn test set in git
+!data/my_doodles/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.gradio/
+.DS_Store

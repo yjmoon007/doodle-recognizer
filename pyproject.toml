@@ -1,0 +1,34 @@
+[project]
+name = "doodle-recognizer"
+version = "0.1.0"
+description = "Real-time doodle recognition with CNNs trained on Google's Quick, Draw! dataset"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2",
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "pillow>=10.0",
+    "gradio>=4.40",
+]
+
+[project.scripts]
+doodle-download = "doodle.data:main"
+doodle-train = "doodle.train:main"
+doodle-eval = "doodle.evaluate:main"
+doodle-experiments = "doodle.experiments:main"
+doodle-app = "doodle.app:main"
+doodle-eval-mine = "doodle.my_doodles:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/doodle"]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
