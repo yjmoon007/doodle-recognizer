@@ -28,7 +28,7 @@ def build_subset(categories, n_per_class, keep_raw=True):
     rng = np.random.default_rng(C.SEED)
     splits = {"train": ([], []), "val": ([], []), "test": ([], [])}
     for label, name in enumerate(categories):
-        arr = np.load(C.RAW_DIR / f"{name}.npy", mmap_mode="r")  # (N, 784) uint8, not loaded into RAM
+        arr = np.load(C.RAW_DIR / f"{name}.npy")  # (N, 784) uint8, loaded fully so Windows can delete the file
         idx = rng.choice(len(arr), size=n_per_class, replace=False)
         x = np.asarray(arr[np.sort(idx)]).reshape(-1, 28, 28)
         x = x[rng.permutation(len(x))]
